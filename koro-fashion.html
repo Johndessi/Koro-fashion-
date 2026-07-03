@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kôrô Fashion — Mode Wax Abidjan</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,900;1,9..144,600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+  :root{
+    --indigo:#1B1035;
+    --indigo-deep:#120A24;
+    --wax-orange:#E8590C;
+    --rust:#C1440E;
+    --saffron:#F2A900;
+    --emerald:#0B6E4F;
+    --cream:#FBF6EE;
+    --cream-dim:#EFE6D6;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--cream);
+    color:var(--indigo-deep);
+    font-family:'Space Grotesk',sans-serif;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:900;
+    letter-spacing:-0.02em;
+  }
+
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+
+  /* ===== Wax pattern signature (SVG-based, repeated) ===== */
+  .wax-strip{
+    height:14px;
+    width:100%;
+    background-image:
+      radial-gradient(circle at 10px 7px, var(--wax-orange) 4px, transparent 4.5px),
+      radial-gradient(circle at 24px 7px, var(--emerald) 3px, transparent 3.5px),
+      radial-gradient(circle at 38px 7px, var(--saffron) 4px, transparent 4.5px);
+    background-size:48px 14px;
+    background-repeat:repeat-x;
+    background-color:var(--rust);
+  }
+
+  /* ===== Header ===== */
+  header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(27,16,53,0.92);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+  }
+
+  .nav-inner{
+    max-width:1200px;
+    margin:0 auto;
+    padding:18px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+
+  .logo{
+    font-family:'Fraunces',serif;
+    font-weight:900;
+    font-size:1.5rem;
+    color:var(--cream);
+    display:flex;
+    align-items:baseline;
+    gap:6px;
+  }
+  .logo span{color:var(--saffron);}
+
+  nav ul{
+    display:flex;
+    gap:32px;
+  }
+  nav a{
+    color:var(--cream-dim);
+    font-size:0.95rem;
+    font-weight:500;
+    transition:color .2s ease;
+    position:relative;
+  }
+  nav a:hover{color:var(--saffron);}
+  nav a::after{
+    content:'';
+    position:absolute;
+    left:0;bottom:-6px;
+    width:0;height:2px;
+    background:var(--saffron);
+    transition:width .25s ease;
+  }
+  nav a:hover::after{width:100%;}
+
+  .nav-cta{
+    background:var(--wax-orange);
+    color:var(--cream);
+    padding:10px 20px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:0.9rem;
+    transition:transform .2s ease, background .2s ease;
+  }
+  .nav-cta:hover{background:var(--saffron); transform:translateY(-2px);}
+
+  .menu-toggle{display:none;background:none;border:none;color:var(--cream);font-size:1.6rem;cursor:pointer;}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(242,169,0,0.25), transparent 45%),
+      radial-gradient(circle at 10% 80%, rgba(11,110,79,0.3), transparent 45%),
+      var(--indigo);
+    color:var(--cream);
+    padding:100px 24px 90px;
+    overflow:hidden;
+  }
+
+  .hero::before{
+    content:'';
+    position:absolute;
+    top:-80px; right:-120px;
+    width:420px; height:420px;
+    border-radius:50%;
+    background:
+      repeating-conic-gradient(var(--wax-orange) 0deg 18deg, var(--rust) 18deg 36deg);
+    opacity:0.18;
+    filter:blur(1px);
+  }
+
+  .hero-inner{
+    max-width:1200px;
+    margin:0 auto;
+    position:relative;
+    z-index:2;
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:48px;
+    align-items:center;
+  }
+
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:rgba(242,169,0,0.15);
+    border:1px solid rgba(242,169,0,0.4);
+    color:var(--saffron);
+    padding:6px 14px;
+    border-radius:999px;
+    font-size:0.8rem;
+    font-weight:600;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    margin-bottom:24px;
+  }
+
+  .hero h1{
+    font-size:clamp(2.4rem, 5.2vw, 4.2rem);
+    line-height:1.05;
+    margin-bottom:20px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--saffron);
+  }
+
+  .hero p{
+    font-size:1.1rem;
+    color:var(--cream-dim);
+    max-width:480px;
+    line-height:1.6;
+    margin-bottom:36px;
+  }
+
+  .hero-actions{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:15px 28px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:0.95rem;
+    cursor:pointer;
+    border:none;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn:hover{transform:translateY(-3px);}
+
+  .btn-primary{
+    background:var(--wax-orange);
+    color:var(--cream);
+    box-shadow:0 10px 30px -8px rgba(232,89,12,0.6);
+  }
+  .btn-primary:hover{box-shadow:0 14px 34px -6px rgba(232,89,12,0.75);}
+
+  .btn-outline{
+    background:transparent;
+    color:var(--cream);
+    border:1.5px solid rgba(251,246,238,0.35);
+  }
+  .btn-outline:hover{border-color:var(--saffron); color:var(--saffron);}
+
+  .hero-visual{
+    position:relative;
+    aspect-ratio:4/5;
+    border-radius:24px;
+    background:
+      linear-gradient(160deg, var(--rust), var(--wax-orange) 55%, var(--saffron));
+    overflow:hidden;
+    display:flex;
+    align-items:flex-end;
+    padding:24px;
+  }
+  .hero-visual::before{
+    content:'';
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,0.15) 0 20px, transparent 21px),
+      radial-gradient(circle at 70% 60%, rgba(255,255,255,0.12) 0 30px, transparent 31px),
+      radial-gradient(circle at 45% 85%, rgba(27,16,53,0.15) 0 18px, transparent 19px);
+  }
+  .hero-visual-tag{
+    position:relative;
+    z-index:2;
+    background:rgba(27,16,53,0.85);
+    color:var(--cream);
+    padding:14px 18px;
+    border-radius:14px;
+    font-size:0.85rem;
+    line-height:1.4;
+  }
+  .hero-visual-tag strong{color:var(--saffron); display:block; font-family:'Fraunces',serif; font-size:1.1rem;}
+
+  /* ===== Section shell ===== */
+  section{padding:88px 24px;}
+  .section-inner{max-width:1200px; margin:0 auto;}
+
+  .section-head{
+    text-align:center;
+    max-width:600px;
+    margin:0 auto 56px;
+  }
+  .section-head .eyebrow{
+    background:rgba(232,89,12,0.1);
+    border-color:rgba(232,89,12,0.3);
+    color:var(--rust);
+  }
+  .section-head h2{
+    font-size:clamp(1.9rem,3.5vw,2.6rem);
+    color:var(--indigo-deep);
+    margin-bottom:12px;
+  }
+  .section-head p{color:#5c5266; font-size:1.05rem;}
+
+  /* ===== Produits ===== */
+  .products{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+  }
+
+  .product-card{
+    background:#fff;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 4px 20px -8px rgba(27,16,53,0.15);
+    transition:transform .3s ease, box-shadow .3s ease;
+    display:flex;
+    flex-direction:column;
+  }
+  .product-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 40px -12px rgba(27,16,53,0.25);
+  }
+
+  .product-img{
+    aspect-ratio:1/1;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .product-img span{
+    font-family:'Fraunces',serif;
+    font-weight:900;
+    font-size:3rem;
+    color:rgba(255,255,255,0.85);
+    z-index:2;
+  }
+  .product-img::after{
+    content:'';
+    position:absolute; inset:0;
+    background:radial-gradient(circle at 30% 20%, rgba(255,255,255,0.25), transparent 55%);
+  }
+
+  .p1 .product-img{background:linear-gradient(150deg,var(--rust),var(--wax-orange));}
+  .p2 .product-img{background:linear-gradient(150deg,var(--emerald),#14A876);}
+  .p3 .product-img{background:linear-gradient(150deg,var(--indigo),#3A2266);}
+
+  .product-badge{
+    position:absolute;
+    top:14px; left:14px;
+    background:rgba(27,16,53,0.85);
+    color:var(--saffron);
+    font-size:0.7rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    padding:5px 10px;
+    border-radius:999px;
+    z-index:3;
+  }
+
+  .product-body{
+    padding:22px 22px 26px;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+  }
+  .product-body h3{
+    font-size:1.25rem;
+    margin-bottom:6px;
+    color:var(--indigo-deep);
+  }
+  .product-body p{
+    color:#6b6274;
+    font-size:0.92rem;
+    line-height:1.5;
+    margin-bottom:18px;
+    flex:1;
+  }
+  .product-footer{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .price{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:1.15rem;
+    color:var(--rust);
+  }
+  .order-btn{
+    background:var(--indigo);
+    color:var(--cream);
+    padding:9px 16px;
+    border-radius:999px;
+    font-size:0.82rem;
+    font-weight:600;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    transition:background .2s ease;
+  }
+  .order-btn:hover{background:var(--emerald);}
+
+  /* ===== Bande confiance ===== */
+  .trust{
+    background:var(--indigo);
+    color:var(--cream);
+  }
+  .trust .section-inner{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:32px;
+    text-align:center;
+  }
+  .trust-item .num{
+    font-family:'Fraunces',serif;
+    font-weight:900;
+    font-size:2.4rem;
+    color:var(--saffron);
+    margin-bottom:6px;
+  }
+  .trust-item p{color:var(--cream-dim); font-size:0.95rem;}
+
+  /* ===== CTA WhatsApp final ===== */
+  .cta-final{
+    background:linear-gradient(135deg, var(--rust), var(--wax-orange));
+    color:var(--cream);
+    text-align:center;
+    border-radius:28px;
+    max-width:1000px;
+    margin:0 auto;
+    padding:64px 32px;
+  }
+  .cta-final h2{font-size:clamp(1.8rem,4vw,2.4rem); margin-bottom:14px;}
+  .cta-final p{color:rgba(251,246,238,0.9); margin-bottom:32px; font-size:1.05rem;}
+
+  .btn-whatsapp{
+    background:#1FAA59;
+    color:#fff;
+    box-shadow:0 10px 30px -8px rgba(31,170,89,0.5);
+  }
+  .btn-whatsapp:hover{background:#18974d;}
+
+  /* ===== Footer ===== */
+  footer{
+    background:var(--indigo-deep);
+    color:var(--cream-dim);
+    padding:48px 24px 28px;
+  }
+  .footer-inner{
+    max-width:1200px;
+    margin:0 auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+  }
+  .footer-inner p{font-size:0.85rem;}
+  .footer-logo{
+    font-family:'Fraunces',serif;
+    font-weight:900;
+    color:var(--cream);
+    font-size:1.1rem;
+  }
+
+  /* ===== WhatsApp float button ===== */
+  .wa-float{
+    position:fixed;
+    bottom:24px; right:24px;
+    width:60px; height:60px;
+    background:#1FAA59;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 10px 30px -6px rgba(31,170,89,0.6);
+    z-index:200;
+    transition:transform .2s ease;
+    animation:pulse 2.4s infinite;
+  }
+  .wa-float:hover{transform:scale(1.08);}
+  .wa-float svg{width:30px; height:30px;}
+
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(31,170,89,0.55);}
+    70%{box-shadow:0 0 0 16px rgba(31,170,89,0);}
+    100%{box-shadow:0 0 0 0 rgba(31,170,89,0);}
+  }
+
+  /* ===== Reveal on scroll ===== */
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1; transform:none; transition:none;}
+    .wa-float{animation:none;}
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width:900px){
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-visual{max-width:420px; margin:0 auto;}
+    .products{grid-template-columns:1fr;}
+    .trust .section-inner{grid-template-columns:1fr; gap:28px;}
+  }
+  @media (max-width:720px){
+    nav ul{display:none;}
+    .menu-toggle{display:block;}
+    .nav-cta{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wax-strip"></div>
+
+<header>
+  <div class="nav-inner">
+    <a href="#top" class="logo">Kôrô <span>Fashion</span></a>
+    <nav>
+      <ul>
+        <li><a href="#produits">Collection</a></li>
+        <li><a href="#apropos">L'histoire</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="#contact" class="nav-cta">Commander</a>
+    <button class="menu-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">Abidjan · Cocody · Depuis 2021</span>
+      <h1>Le wax n'habille pas <em>le corps</em>,<br>il raconte <em>une histoire</em>.</h1>
+      <p>Kôrô Fashion sublime les tissus wax d'Afrique de l'Ouest en pièces contemporaines, cousues main à Abidjan. Chaque motif porte un nom, chaque coupe porte une signature.</p>
+      <div class="hero-actions">
+        <a href="#produits" class="btn btn-primary">Voir la collection</a>
+        <a href="#contact" class="btn btn-outline">Commander sur WhatsApp</a>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="hero-visual-tag">
+        <strong>Kôrô N°04</strong>
+        Robe wax "Racines" — pagne Woodin, coupe cintrée, finitions main.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wax-strip"></div>
+
+<section id="produits">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <span class="eyebrow">Collection vedette</span>
+      <h2>Trois pièces, trois caractères</h2>
+      <p>Une sélection resserrée de nos modèles les plus demandés cette saison.</p>
+    </div>
+
+    <div class="products">
+      <div class="product-card p1 reveal">
+        <div class="product-img">
+          <span class="product-badge">Best-seller</span>
+          <span>01</span>
+        </div>
+        <div class="product-body">
+          <h3>Robe "Adjoua"</h3>
+          <p>Robe droite mi-longue en wax Vlisco, imprimé feu, ceinture assortie amovible.</p>
+          <div class="product-footer">
+            <span class="price">25 000 FCFA</span>
+            <a class="order-btn" href="#" data-product="Robe Adjoua">Commander →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card p2 reveal">
+        <div class="product-img">
+          <span class="product-badge">Nouveauté</span>
+          <span>02</span>
+        </div>
+        <div class="product-body">
+          <h3>Ensemble "Nafi"</h3>
+          <p>Deux-pièces crop top et pantalon large en wax émeraude, taille haute élastiquée.</p>
+          <div class="product-footer">
+            <span class="price">32 000 FCFA</span>
+            <a class="order-btn" href="#" data-product="Ensemble Nafi">Commander →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card p3 reveal">
+        <div class="product-img">
+          <span class="product-badge">Édition limitée</span>
+          <span>03</span>
+        </div>
+        <div class="product-body">
+          <h3>Boubou "Séréba"</h3>
+          <p>Boubou ample brodé main, wax indigo profond, motif traditionnel revisité.</p>
+          <div class="product-footer">
+            <span class="price">45 000 FCFA</span>
+            <a class="order-btn" href="#" data-product="Boubou Séréba">Commander →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust" id="apropos">
+  <div class="section-inner">
+    <div class="trust-item reveal">
+      <div class="num">100%</div>
+      <p>Tissus wax authentiques, sourcés à Adjamé et Treichville</p>
+    </div>
+    <div class="trust-item reveal">
+      <div class="num">600+</div>
+      <p>Clientes habillées depuis le lancement à Abidjan</p>
+    </div>
+    <div class="trust-item reveal">
+      <div class="num">48h</div>
+      <p>Livraison express dans le Grand Abidjan</p>
+    </div>
+  </div>
+</section>
+
+<div class="wax-strip"></div>
+
+<section id="contact">
+  <div class="cta-final reveal">
+    <h2>Prête à porter votre histoire ?</h2>
+    <p>Écris-nous sur WhatsApp avec le modèle qui t'intéresse — mesures, couleurs et délais en 5 minutes.</p>
+    <a class="btn btn-whatsapp" id="wa-main" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4c-4.36 0-7.9 3.53-7.9 7.9 0 1.4.37 2.76 1.06 3.96L4 20l4.28-1.12a7.9 7.9 0 0 0 3.77.96h.01c4.36 0 7.9-3.53 7.9-7.9a7.86 7.86 0 0 0-2.36-5.62Zm-5.55 12.16h-.01a6.55 6.55 0 0 1-3.34-.92l-.24-.14-2.54.67.68-2.47-.16-.25a6.56 6.56 0 0 1-1-3.5c0-3.63 2.95-6.58 6.58-6.58a6.54 6.54 0 0 1 6.58 6.58c0 3.63-2.95 6.61-6.55 6.61Zm3.6-4.93c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.44.1-.13.2-.5.64-.62.77-.11.13-.23.15-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.1.2-.24.3-.36.1-.12.13-.2.2-.34.07-.13.03-.25-.02-.36-.05-.1-.44-1.07-.6-1.46-.16-.38-.32-.33-.44-.33-.11 0-.24-.01-.37-.01-.13 0-.34.05-.52.25-.18.2-.68.66-.68 1.62 0 .95.7 1.87.79 2 .1.13 1.37 2.1 3.33 2.94.46.2.83.32 1.11.41.47.15.9.13 1.24.08.38-.06 1.17-.48 1.33-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24Z"/></svg>
+      Écrire sur WhatsApp
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <span class="footer-logo">Kôrô Fashion</span>
+    <p>Abidjan, Côte d'Ivoire · © 2026 Kôrô Fashion — Tous droits réservés</p>
+  </div>
+</footer>
+
+<a class="wa-float" id="wa-float" href="#" target="_blank" rel="noopener" aria-label="Commander sur WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4c-4.36 0-7.9 3.53-7.9 7.9 0 1.4.37 2.76 1.06 3.96L4 20l4.28-1.12a7.9 7.9 0 0 0 3.77.96h.01c4.36 0 7.9-3.53 7.9-7.9a7.86 7.86 0 0 0-2.36-5.62Zm-5.55 12.16h-.01a6.55 6.55 0 0 1-3.34-.92l-.24-.14-2.54.67.68-2.47-.16-.25a6.56 6.56 0 0 1-1-3.5c0-3.63 2.95-6.58 6.58-6.58a6.54 6.54 0 0 1 6.58 6.58c0 3.63-2.95 6.61-6.55 6.61Z"/></svg>
+</a>
+
+<script>
+  // ===== Configuration WhatsApp =====
+  const WHATSAPP_NUMBER = "2250000000000"; // ⚠️ Remplace par ton vrai numéro (format 225XXXXXXXXXX, sans le +)
+  const DEFAULT_MESSAGE = "Bonjour Kôrô Fashion, je souhaite avoir des informations sur vos modèles.";
+
+  function buildWaLink(message){
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  }
+
+  document.getElementById('wa-main').href = buildWaLink(DEFAULT_MESSAGE);
+  document.getElementById('wa-float').href = buildWaLink(DEFAULT_MESSAGE);
+
+  document.querySelectorAll('.order-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const product = btn.getAttribute('data-product');
+      const msg = `Bonjour Kôrô Fashion, je suis intéressé(e) par : ${product}. Est-il disponible ?`;
+      window.open(buildWaLink(msg), '_blank');
+    });
+  });
+
+  // ===== Reveal on scroll =====
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ===== Menu mobile (simple toggle) =====
+  const menuToggle = document.querySelector('.menu-toggle');
+  const navUl = document.querySelector('nav ul');
+  if(menuToggle){
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navUl.style.display === 'flex';
+      navUl.style.display = isOpen ? 'none' : 'flex';
+      navUl.style.flexDirection = 'column';
+      navUl.style.position = 'absolute';
+      navUl.style.top = '64px';
+      navUl.style.right = '24px';
+      navUl.style.background = 'rgba(27,16,53,0.97)';
+      navUl.style.padding = '20px 28px';
+      navUl.style.borderRadius = '14px';
+      navUl.style.gap = '18px';
+    });
+  }
+</script>
+
+</body>
+</html>
